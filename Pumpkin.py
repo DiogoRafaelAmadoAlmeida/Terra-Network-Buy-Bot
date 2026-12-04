@@ -33,7 +33,7 @@ logging.basicConfig(format='%(asctime)s - %(name)s - %(levelname)s - %(message)s
 logging.getLogger('apscheduler').setLevel(logging.WARNING)
 
 # Define your bot token
-TOKEN = "6843594220:AAHKOV17JpEf0melsNkyavJjBLBGObnapjA"  # Pumpkin
+TOKEN = ""  # Pumpkin
 
 # Store the startup time
 startup_time = time.time()
