@@ -64,49 +64,61 @@ last_read_content = {}
 # File to store currency activation status
 CURRENCY_ACTIVATION_FILE = "currency_activation_status.pkl"
 
-# Dictionary to map tokens to their respective Telegram and Website links
-bot_links = {
-    "7094428394:AAFFMqBB3EFLUoj0Xmdrst4hQhCqSTBtk0c": {
+# Bot API credentials are supplied through the environment, never committed here.
+# Each environment variable corresponds to one bot's public link configuration.
+bot_link_config = {
+    "TELEGRAM_BOT_TOKEN_TIMETRAVELERS": {
         "telegram": "https://t.me/timetravelersdmt",
         "website": "https://dioalmaprotocol.pt/"
     },
-    "7147644547:AAGrl8cah_t2llYolSrnJi_m2EyTzTTmsrc": {
+    "TELEGRAM_BOT_TOKEN_STARSHIP": {
         "telegram": "https://t.me/starshipserenity",
         "website": "https://dioalmaprotocol.pt/"
     },
-    "6403109420:AAFHmQKzpPAnQCV2KY5cxA633nR80G2MlHY": {
+    "TELEGRAM_BOT_TOKEN_DIOALMAPROTOCOL": {
         "telegram": "https://t.me/dioalmaprotocol",
         "website": "https://dioalmaprotocol.pt/"
     },
-    "7060713088:AAFkEHuzGFvZCMQn4v3lEA8XP1FkBQkfBKU": {
+    "TELEGRAM_BOT_TOKEN_ULURUTRIBE": {
         "telegram": "https://t.me/theulurutribeark",
         "website": "https://dioalmaprotocol.pt/"
     },
-    "7161645801:AAFXpfEHkzw6J2qUCOooauz1-RA0CU_Lc7s": {
+    "TELEGRAM_BOT_TOKEN_DRUIDSGLADE": {
         "telegram": "https://t.me/druidsglade",
         "website": "https://dioalmaprotocol.pt/"
     },
-    "7005239508:AAFnKb3HvU0eGccKJkf9OCMGFiSiX-kXbfM": {
+    "TELEGRAM_BOT_TOKEN_TRIBUDAMOR": {
         "telegram": "https://t.me/tribudamor",
         "website": "https://dioalmaprotocol.pt/"
     },
-    "6716784018:AAFtzWu5gusWm7D2KZt64BRzQcN6gPs_Vno": {
+    "TELEGRAM_BOT_TOKEN_DRAGONSMAGICK": {
         "telegram": "https://t.me/dragonsmagick",
         "website": "https://dioalmaprotocol.pt/"
     },
-    "6969181054:AAGKQlI7g-lMv8o430Jqh9du3GgTXMD33BM": {
+    "TELEGRAM_BOT_TOKEN_WHITEPEARL_AMG_1": {
         "telegram": "https://t.me/thewhitepearlamg",
         "website": "https://dioalmaprotocol.pt/"
     },
-    "6843594220:AAHKOV17JpEf0melsNkyavJjBLBGObnapjA": {
+    "TELEGRAM_BOT_TOKEN_WHITEPEARL_AMG_2": {
         "telegram": "https://t.me/thewhitepearlamg",
         "website": "https://dioalmaprotocol.pt/"
     },
-    "7020767557:AAHfDZ6qC324yKhFbNY2TwzEO6aG-3jHeoM": {
+    "TELEGRAM_BOT_TOKEN_WHITEPEARL_AMG_3": {
         "telegram": "https://t.me/thewhitepearlamg",
         "website": "https://dioalmaprotocol.pt/"
     }
 }
+
+bot_links = {}
+for token_env, links in bot_link_config.items():
+    token = os.environ.get(token_env, "").strip()
+    if token:
+        bot_links[token] = links
+
+if not bot_links:
+    raise RuntimeError(
+        "No Telegram bot tokens configured. Set one or more TELEGRAM_BOT_TOKEN_* environment variables."
+    )
 
 # Dictionary to map currency buy to hyperlink
 currency_hyperlinks = {
